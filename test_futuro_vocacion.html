@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué futuro te imaginas?</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#16112b,#35205c);color:#fff;margin:0;padding:24px}
+.card{max-width:720px;margin:auto;background:#21183a;border-radius:24px;padding:28px;box-shadow:0 10px 40px #0008}
+h1{font-size:32px;margin-bottom:8px} .intro{color:#d8cfee}
+.q{margin:26px 0;padding:20px;background:#2c2149;border-radius:18px}
+label{display:block;background:#382b59;margin:10px 0;padding:13px;border-radius:12px;cursor:pointer}
+label:hover{background:#49376e}
+button{width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:bold;background:#f1c75b;color:#21183a;cursor:pointer}
+#result{display:none;margin-top:25px;padding:22px;border-radius:18px;background:#49376e}
+small{color:#c9bde3}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🚀 ¿Qué futuro te imaginas?</h1>
+<p class="intro">Un test rápido y entretenido sobre vocación, proyectos e independencia económica. No hay respuestas correctas: elegí lo que más se parezca a vos.</p>
+<form id="quiz"></form>
+<button onclick="finish()" type="button">✨ Ver mi perfil</button>
+<div id="result"></div>
+</div>
+<script>
+const qs=[
+["Si mañana tuvieras un día libre para aprender algo, elegirías…",["🎨 Crear algo: dibujo, música, diseño o contenido","🔬 Investigar cómo funcionan las cosas","🤝 Ayudar, enseñar o acompañar a otras personas","💻 Probar una idea de negocio o aprender sobre plata"]],
+["En un trabajo ideal, para vos sería importante…",["Tener libertad para crear","Resolver problemas difíciles","Trabajar con personas y sentir que aporto","Tener independencia y poder manejar mis proyectos"]],
+["Cuando pensás en tu futuro, te da más curiosidad…",["Qué cosas nuevas podría crear","Qué carrera o área me desafiaría intelectualmente","Qué impacto podría tener en otras personas","Cómo lograr estabilidad e independencia económica"]],
+["Si tuvieras que elegir un proyecto escolar, preferirías…",["Hacer una campaña creativa","Construir o investigar algo","Organizar una actividad para ayudar a otros","Armar una mini empresa o emprendimiento"]],
+["¿Qué frase te representa más?",["“Quiero hacer algo diferente.”","“Quiero entender cómo funciona.”","“Quiero que lo que haga sirva para algo.”","“Quiero poder decidir sobre mi propia vida.”"]],
+["Para vos, independencia económica significa sobre todo…",["Poder elegir trabajos que me interesen","Tener una profesión que me permita sostenerme","Poder ayudarme y también ayudar a otros","Manejar mi dinero y tomar mis propias decisiones"]]
+];
+const form=document.getElementById("quiz");
+qs.forEach((q,i)=>{let d=document.createElement("div");d.className="q";d.innerHTML=`<b>${i+1}. ${q[0]}</b>`+q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("");form.appendChild(d)});
+function finish(){
+ let s=[0,0,0,0];
+ for(let i=0;i<qs.length;i++){let x=document.querySelector(`input[name=q${i}]:checked`);if(!x){alert("Te falta responder la pregunta "+(i+1)+" 💜");return}s[+x.value]++}
+ let m=s.indexOf(Math.max(...s));
+ let titles=["🌟 Perfil creativo","🧠 Perfil explorador","💛 Perfil social","💼 Perfil emprendedor"];
+ let texts=[
+"Te atraen la creatividad, la expresión y la posibilidad de convertir ideas en algo propio. En tu futuro podrían encajar áreas donde puedas imaginar, diseñar, comunicar o crear.",
+"Te motiva descubrir, investigar y resolver problemas. Probablemente disfrutes los desafíos y aprender cosas nuevas. Explorá carreras y oficios donde puedas usar esa curiosidad.",
+"Te importa el impacto que tus decisiones tienen en otras personas. Podrían interesarte áreas relacionadas con educación, comunicación, comunidad, acompañamiento o trabajo en equipo.",
+"Valorás la autonomía y te interesa construir tu propio camino. Además de una profesión, quizá te llamen la atención los emprendimientos, la organización financiera y los proyectos propios."
+ ];
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").innerHTML=`<h2>${titles[m]}</h2><p>${texts[m]}</p><small>💡 Este resultado no decide tu vocación: es solo una forma de descubrir qué temas podrían interesarte y qué caminos podrías explorar.</small>`;
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
